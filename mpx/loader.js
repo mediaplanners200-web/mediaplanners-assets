@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030757
+/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030811
    아임웹 코드 위젯에는 이 한 줄만 넣습니다 (data-part 만 위젯마다 다름):
      <div class="mpx-part" data-part="home/01_main"></div><script src="https://mediaplanners200-web.github.io/mediaplanners-assets/mpx/loader.js" defer></script>
    - 이 파일 주소를 기준으로 mpx/common.css · mpx/common.js · mpx/parts/ · media/ 를 불러옵니다.
@@ -7,7 +7,7 @@
 (function(){
   if(window.__mpxLoader) return;
   window.__mpxLoader = true;
-  var VER = '202612030757';
+  var VER = '202612030811';
   function warn(m, e){ try{ console.warn('[mpx-loader] ' + m, e || ''); }catch(_){} }
 
   var me = document.currentScript;
@@ -29,6 +29,21 @@
   addLink('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap', 'mpx-font-inter');
   addLink('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css', 'mpx-font-pretendard');
   addLink(MPXD + 'common.css?v=' + VER, 'mpx-common-css');
+  /* 12-03 대표님: 아임웹 헤더 메뉴 끝 두 개를 버튼 모양으로 — 숏폼 제작하기(테두리, 숏플래너스 새 창) · 신청폼 작성(파랑, /Inquiry).
+     아임웹 상단 테마에 버튼 칸이 없어 '메뉴'로 만들고 모양만 여기서 바꾼다. 메뉴 코드가 바뀌면 아래 두 코드도 바꿀 것. */
+  (function(){
+    if(document.getElementById('mpx-hdbtn')) return;
+    var S = 'm2026120304394d139f804', Q = 'm20240202a44bdc8641b1e', D = '.viewport-nav.desktop ._show_';
+    var css = D+S+'>a,'+D+Q+'>a{display:inline-flex!important;align-items:center;height:40px!important;line-height:40px!important;padding:0 18px!important;margin-left:6px;border-radius:999px;font-weight:700!important;transition:background .2s,color .2s}'
+      + D+S+'>a{box-shadow:0 0 0 1px rgba(15,23,42,.22) inset;color:#0f172a!important}'
+      + D+S+'>a:hover{background:#f2f5fa}'
+      + D+S+'>a span:after{content:" ↗"}'
+      + D+Q+'>a{background:#0063FC;color:#fff!important}'
+      + D+Q+'>a span{color:#fff!important}'
+      + D+Q+'>a:hover{background:#0052d6}'
+      + D+Q+'>a span:after{content:" →"}';
+    var st = document.createElement('style'); st.id = 'mpx-hdbtn'; st.textContent = css; document.head.appendChild(st);
+  })();
 
   function runScript(old){
     return new Promise(function(resolve){
