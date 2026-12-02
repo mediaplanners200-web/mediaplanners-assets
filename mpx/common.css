@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030836, 원본 c/style.css
+/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030847, 원본 c/style.css
    모든 규칙은 .mpx 안에서만 적용됩니다(아임웹 헤더 · 푸터 · 다른 위젯에 영향 없음). 글꼴: Inter + Pretendard (loader.js 가 불러옴) */
 .mpx{display:block;position:relative;width:100%;box-sizing:border-box;text-align:left}
 /* 아임웹 기본 스타일(h1 · p · a · button 등 태그 규칙)이 위젯 안으로 새어 들어오지 않게 브라우저 기본값으로 되돌림 (SVG 제외) */
@@ -9,7 +9,8 @@
 /* 12-03: hidden 속성이 아임웹 규칙에 져서 다른 서비스 전용 섹션(무촬영 · 편집)이 빈 채로 보였다 */
 .mpx [hidden]{display:none!important}
 /* 12-03: 코드 위젯 구역의 위아래 5px 흰 띠(아임웹 section_wrap padding) 없앰 */
-.section_wrap:has(.mpx-part){padding-top:0!important;padding-bottom:0!important}
+/* 겹치기(new_header_overlay) 페이지는 아임웹이 첫 구역에 padding-top:헤더높이!important 를 준다 — 시안은 헤더가 겹치는 전제라 0 으로 (선택자 세기를 높임) */
+html body.doz_sys .section_wrap.section_first:has(.mpx-part),html body.doz_sys .section_wrap:has(.mpx-part){padding-top:0!important;padding-bottom:0!important}
 .mpx-part{display:block;width:100%}
 .mpx.mpx-fixed{position:static;height:0;overflow:visible}
 .mpx{--blue:#0063FC; --sky:#448BF9; --sky2:#478FFF; --ink:#000; --tx:#212121; --sub:#757575; --mute:#B7B7B7; --bg:#FFFFFF; --soft:#F9F9F9; --soft2:#F2F2F2; --dline:rgba(255,255,255,.14); --dline2:rgba(255,255,255,.26); --dsub:rgba(255,255,255,.66); --line:#E6E6E6; --max:1200px; --font: Inter, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;}

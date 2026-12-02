@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030836
+/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030847
    아임웹 코드 위젯에는 이 한 줄만 넣습니다 (data-part 만 위젯마다 다름):
      <div class="mpx-part" data-part="home/01_main"></div><script src="https://mediaplanners200-web.github.io/mediaplanners-assets/mpx/loader.js" defer></script>
    - 이 파일 주소를 기준으로 mpx/common.css · mpx/common.js · mpx/parts/ · media/ 를 불러옵니다.
@@ -7,7 +7,7 @@
 (function(){
   if(window.__mpxLoader) return;
   window.__mpxLoader = true;
-  var VER = '202612030836';
+  var VER = '202612030847';
   function warn(m, e){ try{ console.warn('[mpx-loader] ' + m, e || ''); }catch(_){} }
 
   var me = document.currentScript;
@@ -57,6 +57,10 @@
       + D+S+'>a{box-shadow:0 0 0 1px rgba(15,23,42,.22) inset;color:#0f172a!important}'
       + D+S+'>a:hover{background:#f2f5fa}'
       + D+S+'>a span:after{content:" ↗"}'
+      /* 겹치기 헤더(첫 화면 위, 어두운 바탕)에서는 숏폼 버튼을 흰 테두리 · 흰 글자로 — 시안 .hd .btn.ghost. 내리면 나오는 고정 헤더는 위의 색 그대로. */
+      + 'body.new_header_overlay ._new_org_header '+D+S+'>a{box-shadow:0 0 0 1px rgba(255,255,255,.38) inset!important;color:#fff!important;background:transparent!important}'
+      + 'body.new_header_overlay ._new_org_header '+D+S+'>a span{color:#fff!important}'
+      + 'body.new_header_overlay ._new_org_header '+D+S+'>a:hover{background:rgba(255,255,255,.08)!important}'
       + D+Q+'>a{background:#0063FC;color:#fff!important}'
       + D+Q+'>a span{color:#fff!important}'
       + D+Q+'>a:hover{background:#0052d6}'
