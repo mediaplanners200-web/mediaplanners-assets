@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030847
+/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030852
    아임웹 코드 위젯에는 이 한 줄만 넣습니다 (data-part 만 위젯마다 다름):
      <div class="mpx-part" data-part="home/01_main"></div><script src="https://mediaplanners200-web.github.io/mediaplanners-assets/mpx/loader.js" defer></script>
    - 이 파일 주소를 기준으로 mpx/common.css · mpx/common.js · mpx/parts/ · media/ 를 불러옵니다.
@@ -7,7 +7,7 @@
 (function(){
   if(window.__mpxLoader) return;
   window.__mpxLoader = true;
-  var VER = '202612030847';
+  var VER = '202612030852';
   function warn(m, e){ try{ console.warn('[mpx-loader] ' + m, e || ''); }catch(_){} }
 
   var me = document.currentScript;
