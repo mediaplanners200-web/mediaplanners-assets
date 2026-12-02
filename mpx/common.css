@@ -1,8 +1,11 @@
-/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030241, 원본 c/style.css
+/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030747, 원본 c/style.css
    모든 규칙은 .mpx 안에서만 적용됩니다(아임웹 헤더 · 푸터 · 다른 위젯에 영향 없음). 글꼴: Inter + Pretendard (loader.js 가 불러옴) */
 .mpx{display:block;position:relative;width:100%;box-sizing:border-box;text-align:left}
 /* 아임웹 기본 스타일(h1 · p · a · button 등 태그 규칙)이 위젯 안으로 새어 들어오지 않게 브라우저 기본값으로 되돌림 (SVG 제외) */
 .mpx :where(*:not(svg):not(svg *)){all:revert}
+/* 2026-12-03: 아임웹 .doz_sys label 규칙(검정 글자 · width:100% · margin-bottom:5px)이 위 되돌림보다 세서
+   신청폼 관심 서비스 알약 글자가 검정 바탕에 검정으로 안 보였고 세로로 늘어섰다 → label 만 !important 로 막음 */
+.mpx label{color:inherit!important;width:auto!important;max-width:none!important;margin-bottom:0!important;font-size:inherit!important}
 .mpx-part{display:block;width:100%}
 .mpx.mpx-fixed{position:static;height:0;overflow:visible}
 .mpx{--blue:#0063FC; --sky:#448BF9; --sky2:#478FFF; --ink:#000; --tx:#212121; --sub:#757575; --mute:#B7B7B7; --bg:#FFFFFF; --soft:#F9F9F9; --soft2:#F2F2F2; --dline:rgba(255,255,255,.14); --dline2:rgba(255,255,255,.26); --dsub:rgba(255,255,255,.66); --line:#E6E6E6; --max:1200px; --font: Inter, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;}
