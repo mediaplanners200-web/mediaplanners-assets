@@ -1,0 +1,81 @@
+<!-- 미디어 플래너스 · inquiry — 아임웹 입력폼 바로 아래에 놓는 코드 위젯 (화면에는 안 보임)
+     01_top 에서 고른 상담 일정 · 서비스 · 예상 견적을 아임웹 입력폼의 "희망 상담 일정 / 원하시는 서비스 / 선택 견적" 칸에 넣는다.
+     아임웹 폼 HTML 구조를 몰라도 되게 '칸 제목(라벨) 글자'로 칸을 찾는다. 못 찾으면 아무것도 하지 않는다.
+     아임웹에서 칸 제목을 바꾸면 아래 LABELS 도 같이 바꿀 것. -->
+<div class="mpx" data-mpx-page="inquiry-bridge" hidden></div>
+<script>
+(function(){
+  var LABELS = {
+    schedule: ['희망 상담 일정', '희망 일정'],
+    quote:    ['선택 견적', '예상 견적'],
+    services: ['원하시는 서비스', '관심 서비스'],
+    first:    ['성함', '이름']
+  };
+  /* 서비스 체크박스 글자 → 키 (아임웹 보기 이름에 이 글자가 들어 있으면 짝) */
+  var KEYW = { allin: ['올인원'], edit: ['편집'], anon: ['무촬영', '익명'] };
+  function norm(t){ return String(t||'').replace(/[\s*·:()（）\[\]]/g,'').toLowerCase(); }
+  function findBox(keys){
+    var cand = document.querySelectorAll('label, legend, dt, th, h1, h2, h3, h4, h5, h6, p, span, div, strong, b');
+    for(var i=0;i<cand.length;i++){
+      var el = cand[i]; if(el.closest('.mpx, .mpx-part')) continue;
+      if(el.children.length > 3) continue;
+      var t = norm(el.textContent); if(!t || t.length > 40) continue;
+      for(var k=0;k<keys.length;k++){
+        if(t.indexOf(norm(keys[k])) !== 0) continue;
+        if(el.tagName === 'LABEL' && el.htmlFor){ var f = document.getElementById(el.htmlFor); if(f) return {box:f.parentElement, field:f}; }
+        var box = el;
+        for(var up=0; up<5 && box; up++){
+          var inp = box.querySelector('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select, input[type=checkbox], input[type=radio]');
+          if(inp && !inp.closest('.mpx, .mpx-part')) return {box:box, field:inp};
+          box = box.parentElement;
+        }
+      }
+    }
+    return null;
+  }
+  function setVal(el, v){
+    if(!el || el.value === v) return;
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : (el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype);
+    var d = Object.getOwnPropertyDescriptor(proto, 'value');
+    if(d && d.set) d.set.call(el, v); else el.value = v;
+    el.dispatchEvent(new Event('input', {bubbles:true}));
+    el.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  function svcInputs(found){
+    if(!found) return [];
+    return [].slice.call(found.box.querySelectorAll('input[type=checkbox], input[type=radio]')).map(function(inp){
+      var lab = inp.closest('label') || (inp.id && document.querySelector('label[for="'+inp.id+'"]')) || inp.parentElement;
+      var t = norm((lab ? lab.textContent : '') + ' ' + inp.value), key = null;
+      Object.keys(KEYW).forEach(function(k){ KEYW[k].forEach(function(w){ if(t.indexOf(norm(w)) >= 0) key = k; }); });
+      return key ? {inp:inp, k:key} : null;
+    }).filter(Boolean);
+  }
+  /* 우리 위젯에서 바뀐 것만 넣는다 — 손님이 입력폼에서 직접 고친 값은 덮지 않음 */
+  var last = {sched:null, quote:null, svc:{}};
+  function push(){
+    var Q = window.MPX_Q; if(!Q) return;
+    try{
+      var s = Q.sched() || '', q = Q.quote() || '', want = Q.keys();
+      var f1 = findBox(LABELS.schedule);
+      if(f1 && f1.field.type !== 'checkbox' && f1.field.type !== 'radio' && s !== last.sched){ setVal(f1.field, s); last.sched = s; }
+      var f3 = findBox(LABELS.quote);
+      if(f3 && f3.field.type !== 'checkbox' && f3.field.type !== 'radio' && q !== last.quote){ setVal(f3.field, q); last.quote = q; }
+      svcInputs(findBox(LABELS.services)).forEach(function(o){
+        var on = want.indexOf(o.k) >= 0;
+        if(last.svc[o.k] !== on){ if(o.inp.checked !== on) o.inp.click(); last.svc[o.k] = on; }
+      });
+    }catch(e){ try{ console.warn('[mpx-bridge]', e); }catch(_){} }
+  }
+  document.addEventListener('mpx:q', push);
+  /* 아임웹 폼이 늦게 그려질 수 있어 몇 번 더 */
+  [0, 600, 1500, 3000].forEach(function(t){ setTimeout(push, t); });
+  /* 01_top 의 '신청서 이어서 작성하기' 버튼 → 입력폼 첫 칸으로 */
+  window.MPX = window.MPX || {};
+  MPX.toForm = function(){
+    var f = findBox(LABELS.first), el = f ? (f.box.closest('form') || f.box) : null;
+    if(!el){ var me = document.querySelector('.mpx[data-mpx-page="inquiry-bridge"]'); el = me && me.closest('.mpx-part'); el = el && el.parentElement; }
+    if(!el) return;
+    window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth'});
+  };
+})();
+</script>

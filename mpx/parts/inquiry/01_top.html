@@ -1,0 +1,261 @@
+<!-- 미디어 플래너스 · inquiry — 신청폼 위쪽(머리 + 상담 일정 · 서비스 · 예상 견적). 이 아래에 아임웹 입력폼 → 02_bridge (자동 생성 202612030241, 고치려면 c/ 를 고치고 export_imweb.py) -->
+<style>
+.mpx .chero{position:relative;overflow:hidden;background:#02060f;color:#fff;text-align:center;isolation:isolate}
+.mpx .chero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.mpx .chero .lead{margin-left:auto;margin-right:auto;color:rgba(255,255,255,.78)}
+.mpx .chero .kicker{color:var(--sky)}
+.mpx .chero .h1 em{color:var(--sky)}
+.mpx .cbg{position:absolute;inset:0;z-index:0;perspective:900px;perspective-origin:50% 0%;pointer-events:none}
+.mpx .cpl{position:absolute;left:50%;top:-10%;width:200%;transform:translateX(-50%) rotateX(56deg);transform-origin:50% 0}
+.mpx .crun{display:grid;grid-template-columns:repeat(8,1fr);gap:18px;animation:crun 70s linear infinite;animation-play-state:paused}
+.mpx .chero.run .crun{animation-play-state:running}
+.mpx .crun img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;filter:brightness(.3) saturate(.85)}
+@keyframes crun{to{transform:translateY(-50%)}}
+.mpx .cfade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 70% at 50% 55%,rgba(2,6,15,.55),transparent 75%),linear-gradient(180deg,#02060f 0%,rgba(2,6,15,.15) 30%,rgba(2,6,15,.2) 70%,#02060f 100%)}
+.mpx .cglow{position:absolute;left:50%;top:60%;width:720px;height:320px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,99,252,.32),transparent);z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.mpx .crun{animation:none}}
+.mpx .cg{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.mpx .intro{position:sticky;top:110px}
+.mpx .intro .note{margin-top:26px;padding:22px 24px;border-radius:18px;background:var(--soft);font-size:15px;line-height:1.75;color:var(--tx)}
+.mpx .intro .note b{color:var(--blue)}
+.mpx .intro ol{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px;counter-reset:w}
+.mpx .intro ol li{display:flex;gap:12px;font-size:15px;line-height:1.55;counter-increment:w}
+.mpx .intro ol li::before{content:counter(w);flex:none;width:24px;height:24px;border-radius:50%;background:#000;color:#fff;font-family:Inter;font-weight:700;font-size:12px;display:grid;place-items:center}
+@media(max-width:980px){.mpx .cg{grid-template-columns:1fr;gap:40px}
+.mpx .intro{position:static}}
+.mpx .form{border-radius:24px;background:#000;color:#fff;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.18),0 0 0 1px rgba(68,139,249,.3)}
+.mpx .steps{display:flex;gap:6px}
+.mpx .steps span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .3s}
+.mpx .steps span.on{background:var(--sky)}
+.mpx .stepL{display:flex;justify-content:space-between;font-size:12px;color:var(--dsub);margin-top:10px}
+.mpx .stepL b{color:#fff}
+.mpx .page{display:none;margin-top:26px}
+.mpx .page.on{display:block;animation:fi .4s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.mpx .page h3{font-size:22px;letter-spacing:-.03em}
+.mpx .page .sub{font-size:14px;color:var(--dsub);margin-top:6px}
+.mpx .fl{margin-top:18px}
+.mpx .fl>label, .mpx .lab{display:block;font-size:13.5px;margin-bottom:8px;color:#fff}
+.mpx .fl label i, .mpx .lab i{font-style:normal;color:var(--sky);margin-left:3px}
+.mpx .lab small{color:var(--dsub);font-size:12px;margin-left:4px}
+.mpx .fl input[type=text], .mpx .fl input[type=tel], .mpx .fl input[type=email], .mpx .fl textarea{width:100%;border-radius:12px;border:1px solid var(--dline2);background:rgba(255,255,255,.05);padding:14px 16px;outline:none;transition:border-color .2s;color:#fff}
+.mpx .fl textarea{min-height:92px;resize:vertical;line-height:1.6}
+.mpx .fl input:focus, .mpx .fl textarea:focus{border-color:var(--sky)}
+.mpx .fl.err input, .mpx .fl.err textarea{border-color:#E5484D}
+.mpx .fl .em{display:none;font-size:12.5px;color:#ff7b7f;margin-top:6px}
+.mpx .fl.err .em{display:block}
+.mpx .opts{display:flex;flex-wrap:wrap;gap:8px}
+.mpx .opts label{position:relative;margin:0;cursor:pointer}
+.mpx .opts input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mpx .opts span{display:inline-block;padding:11px 15px;border-radius:999px;border:1px solid var(--dline2);font-size:14px;transition:all .2s}
+.mpx .opts input:checked+span{background:var(--blue);border-color:var(--blue);font-weight:700}
+.mpx .opts input:focus-visible+span{outline:2px solid var(--sky);outline-offset:2px}
+.mpx .fl.err .opts span{border-color:rgba(229,72,77,.7)}
+.mpx .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--dsub);margin-top:22px;line-height:1.55}
+.mpx .agree input{margin-top:3px;width:16px;height:16px;accent-color:#0063FC}
+.mpx .agree.err{color:#ff7b7f}
+.mpx .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.mpx .nav2 .btn.ghost{visibility:hidden}
+.mpx .nav2 .btn.ghost.show{visibility:visible}
+@media(max-width:560px){.mpx .form{padding:24px 18px}}
+.mpx .cal{border:1px solid var(--dline);border-radius:16px;padding:16px;background:rgba(255,255,255,.03)}
+.mpx .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mpx .cal-h b{font-size:15px}
+.mpx .cal-nav{width:34px;height:34px;border-radius:50%;border:1px solid var(--dline2);color:#fff;font-size:18px;line-height:1}
+.mpx .cal-nav:disabled{opacity:.25;cursor:default}
+.mpx .cal-w, .mpx .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.mpx .cal-w span{font-size:11.5px;color:var(--dsub);padding:4px 0}
+.mpx .cal-w span:first-child{color:#ff8a8d}
+.mpx .cal-g button{height:38px;border-radius:10px;font-size:13.5px;color:#fff;font-family:Inter;transition:background .15s}
+.mpx .cal-g button:not(:disabled):hover{background:rgba(255,255,255,.1)}
+.mpx .cal-g button:disabled{color:rgba(255,255,255,.22);cursor:default}
+.mpx .cal-g button[aria-pressed=true]{background:var(--blue);font-weight:700}
+.mpx .cal-times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+@media(max-width:560px){.mpx .cal-times{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mpx .cal-times button{padding-left:0!important;padding-right:0!important;text-align:center}
+.mpx .cal-times:empty{display:none}
+.mpx .cal-times button{padding:8px 13px;border-radius:999px;border:1px solid var(--dline2);font-size:13px;color:#fff;font-family:Inter}
+.mpx .cal-times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.mpx .cal-sel{font-size:13px;color:var(--dsub);margin-top:12px}
+.mpx .cal-sel b{color:#fff}
+.mpx .qrow{display:none;margin-top:10px;padding:14px;border-radius:14px;border:1px solid var(--dline);background:rgba(255,255,255,.03)}
+.mpx .qrow.on{display:block}
+.mpx .qrow .qn{font-size:13px;font-weight:700;margin-bottom:9px;color:var(--sky)}
+.mpx .qplans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mpx .qplans button{padding:10px 8px;border-radius:12px;border:1px solid var(--dline2);color:#fff;text-align:left;line-height:1.35;transition:all .15s}
+.mpx .qplans button b{display:block;font-size:13.5px}
+.mpx .qplans button span{display:block;font-size:11.5px;color:var(--dsub);margin-top:2px}
+.mpx .qplans button em{display:block;font-style:normal;font-family:Inter;font-weight:700;font-size:13px;margin-top:5px}
+.mpx .qplans button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.mpx .qplans button[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+.mpx .qsum{margin-top:14px;border-radius:16px;background:linear-gradient(135deg,rgba(0,99,252,.22),rgba(68,139,249,.08));border:1px solid rgba(68,139,249,.4);padding:16px 18px}
+.mpx .qsum .ql{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.82);padding:5px 0}
+.mpx .qsum .ql b{font-family:Inter;color:#fff;white-space:nowrap}
+.mpx .qsum .qt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--dline);margin-top:8px;padding-top:12px}
+.mpx .qsum .qt span{font-size:13px;color:var(--dsub)}
+.mpx .qsum .qt strong{font-family:Inter;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em}
+.mpx .qsum .qm{font-size:12px;color:var(--dsub);margin-top:8px;line-height:1.6}
+.mpx .qsum.empty{background:rgba(255,255,255,.03);border-color:var(--dline);font-size:13px;color:var(--dsub)}
+@media(max-width:560px){.mpx .qplans{grid-template-columns:1fr}
+.mpx .qplans button{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mpx .qplans button em{margin:0 0 0 auto}}
+.mpx .done{display:none;text-align:center;padding:20px 0 6px}
+.mpx .form.sent .done{display:block;animation:fi .4s ease}
+.mpx .form.sent .steps, .mpx .form.sent .stepL, .mpx .form.sent .page, .mpx .form.sent .nav2{display:none}
+.mpx .done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--blue);font-size:28px;box-shadow:0 0 0 10px rgba(0,99,252,.18)}
+.mpx .done h3{font-size:24px;margin-top:22px;letter-spacing:-.03em}
+.mpx .done p{font-size:14.5px;color:var(--dsub);margin-top:10px;line-height:1.7}
+.mpx .done dl{margin:22px auto 0;max-width:440px;text-align:left;border:1px solid var(--dline);border-radius:14px;padding:6px 16px}
+.mpx .done dl div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--dline);font-size:13.5px}
+.mpx .done dl div:last-child{border:0}
+.mpx .done dt{flex:none;width:90px;color:var(--dsub)}
+.mpx .done dd{color:#fff;line-height:1.55}
+.mpx .done small{display:block;font-size:12px;color:var(--dsub);margin-top:16px}
+.mpx #f{scroll-margin-top:110px}
+.mpx .mpx-next{margin-top:26px;padding-top:22px;border-top:1px solid var(--line,#e6e9ef);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.mpx .mpx-next p{font-size:13px;color:var(--sub);line-height:1.6;margin:0}
+</style>
+<div class="mpx" data-mpx-page="inquiry">
+<section class="chero phead" id="chero">
+  <div class="cbg" aria-hidden="true"><div class="cpl"><div class="crun" id="crun"></div></div></div>
+  <div class="cglow" aria-hidden="true"></div>
+  <div class="cfade" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kicker"><i></i>Contact</span>
+    <h1 class="h1" style="margin-top:20px">귀사의 유튜브 성공을 도와드릴<br><em>미디어 플래너스</em>입니다.</h1>
+    <p class="lead">신청폼을 작성하시면 무료 채널 진단 및 컨설팅을 받아보실 수 있습니다.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap cg">
+    <div class="intro">
+      <span class="kicker"><i></i>유튜브 대행 문의</span>
+      <h2 class="h2" style="font-size:clamp(26px,3vw,38px)">소수 정예로<br>함께 진행하고 있습니다.</h2>
+      <div class="note">많은 클라이언트가 아닌 <b>한정된 TO로 밀착 케어</b> 해드리고 있습니다. 그렇기에 정말 유튜브를 성공시키고 싶은 의지가 있는 곳만 소수 정예로 모집해 함께 진행하고 있습니다.<br><br>신청을 주신다고 바로 함께하실 수는 없습니다. 저희가 추구하는 방향과 여러분의 방향성이 같은지 내부적으로 다시 한 번 확인합니다. <b>번거로우시겠지만 성실히 작성 부탁드립니다.</b></div>
+      <ol>
+        <li>미디어 플래너스의 서비스를 받아 초고속으로 유튜브를 성장시키길 원하는 분</li>
+        <li>비즈니스와 유튜브를 성공적으로 결합해 매출을 늘리고 싶으신 분</li>
+        <li>채널 운영에 실패할까 두려워 유튜브를 시도조차 못 하셨던 분</li>
+      </ol>
+      <p class="lead" style="font-size:14px">1년 이상 장기적으로 함께할 소중한 인연을 기다리고 있습니다.</p>
+    </div>
+    <form class="form" id="f" novalidate onsubmit="return false">
+      <div class="page on" data-p="0"><h3>언제, 어떤 서비스로 상담할까요?</h3><p class="sub">서비스와 플랜을 고르면 예상 금액이 바로 계산됩니다.</p>
+        <div class="fl"><span class="lab">희망 상담 일정<small>(선택)</small></span>
+          <div class="cal">
+            <div class="cal-h"><button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button><b id="calTitle"></b><button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button></div>
+            <div class="cal-w"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="cal-g" id="calGrid"></div>
+            <div class="cal-times" id="calTimes" role="group" aria-label="상담 시간"></div>
+            <p class="cal-sel" id="calSel"></p>
+          </div></div>
+        <div class="fl" id="svcF"><span class="lab">관심 서비스<i>*</i><small>(여러 개 고를 수 있어요)</small></span><div class="opts" id="svcO"></div><p class="em">관심 서비스를 하나 이상 골라주세요.</p>
+          <div id="qRows"></div></div>
+        <div class="fl"><span class="lab">예상 견적</span><div class="qsum empty" id="qSum">서비스를 고르면 예상 금액이 표시됩니다.</div></div>
+      </div>
+      <div class="mpx-next"><button type="button" class="btn" onclick="window.MPX&&MPX.toForm&&MPX.toForm()">신청서 이어서 작성하기 <span class="ar">↓</span></button><p>고르신 상담 일정 · 서비스 · 예상 견적은 아래 신청서에 자동으로 들어갑니다.</p></div>
+    </form>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  var F = MP.form, $ = function(id){ return document.getElementById(id); };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ── 머리 배경: 포트폴리오 썸네일 8열 × 6줄을 두 번 이어 붙여 위로 천천히 흐름, 화면에 보일 때만 ── */
+  (function(){
+    var ids = MP.videos.map(function(v){ return v.id; }), h = '';
+    for(var i=0;i<48;i++) h += '<img alt="" loading="lazy" decoding="async" src="'+MP.thumb(ids[(i*7) % ids.length],'mqdefault')+'">';
+    $('crun').innerHTML = h + h;
+    var hero = $('chero');
+    if(!RM) new IntersectionObserver(function(es){ es.forEach(function(e){ hero.classList.toggle('run', e.isIntersecting); }); }).observe(hero);
+  })();
+
+  /* ── 1. 희망 상담 일정 (숏플래너스 consult 02_schedule 방식: 평일만 · 내일부터 30일 · 실제 예약 여부는 확인하지 않는 안내용) ── */
+  var DOW = ['일','월','화','수','목','금','토'], TIMES = [];   /* 12-03 대표님: 오전 10시 ~ 저녁 7시, 30분 단위 (마지막 시작 18:30). 당일 상담 없음 → 내일부터(minD) */
+  for(var hh=10; hh<19; hh++){ TIMES.push(hh+':00', hh+':30'); }
+  TIMES.push('19:00');   /* 12-03 대표님: 19:00 도 시작 시간으로 */
+  var today = new Date(); today.setHours(0,0,0,0);
+  var minD = new Date(today); minD.setDate(minD.getDate()+1);
+  var maxD = new Date(today); maxD.setDate(maxD.getDate()+30);
+  var view = new Date(minD.getFullYear(), minD.getMonth(), 1), selD = null, selT = '';
+  function fmtD(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일('+DOW[d.getDay()]+')'; }
+  function schedText(){ return selD ? fmtD(selD)+(selT?' '+selT:' · 시간 미선택') : ''; }
+  function cal(){
+    $('calTitle').textContent = view.getFullYear()+'년 '+(view.getMonth()+1)+'월';
+    var days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate(), h = '';
+    for(var i=0;i<view.getDay();i++) h += '<span></span>';
+    for(var d=1; d<=days; d++){
+      var dt = new Date(view.getFullYear(), view.getMonth(), d), dis = dt<minD || dt>maxD || dt.getDay()===0 || dt.getDay()===6;
+      var on = selD && dt.getTime()===selD.getTime();
+      h += '<button type="button" data-d="'+dt.getTime()+'"'+(dis?' disabled':'')+' aria-pressed="'+!!on+'" aria-label="'+fmtD(dt)+'">'+d+'</button>';
+    }
+    $('calGrid').innerHTML = h;
+    $('calPrev').disabled = view <= new Date(minD.getFullYear(), minD.getMonth(), 1);
+    $('calNext').disabled = new Date(view.getFullYear(), view.getMonth()+1, 1) > maxD;
+    $('calTimes').innerHTML = selD ? TIMES.map(function(x){ return '<button type="button" data-t="'+x+'" aria-pressed="'+(selT===x)+'">'+x+'</button>'; }).join('') : '';
+    $('calSel').innerHTML = selD ? '선택한 일정: <b>'+schedText()+'</b>' : '당일 상담은 어려워 내일부터 고르실 수 있습니다. 평일 오전 10시~저녁 7시, 30분 단위입니다. 고르지 않으시면 담당자가 연락드려 일정을 조율합니다.';
+  }
+  $('calGrid').addEventListener('click', function(e){ var b = e.target.closest('button[data-d]'); if(!b || b.disabled) return; var d = new Date(+b.dataset.d); if(selD && selD.getTime()===d.getTime()){ selD = null; selT = ''; } else { selD = d; selT = ''; } cal(); });
+  $('calTimes').addEventListener('click', function(e){ var b = e.target.closest('button[data-t]'); if(!b) return; selT = selT===b.dataset.t ? '' : b.dataset.t; cal(); });
+  $('calPrev').onclick = function(){ view = new Date(view.getFullYear(), view.getMonth()-1, 1); cal(); };
+  $('calNext').onclick = function(){ view = new Date(view.getFullYear(), view.getMonth()+1, 1); cal(); };
+  cal();
+
+  /* ── 관심 서비스 · 예상 견적 — 가격 · 계약 기간은 service.html 가격표(SVCB_DATA, 2026-12-03 대표님 값) 그대로.
+       월 금액 × 계약 개월 = 계약 기간 총액. VAT 등 다른 조건은 지어내지 않고 '상담 후 확정'으로만 적는다. ── */
+  var Q = [
+    {k:'allin', n:'유튜브 올인원 대행', plans:[['스탠다드','1달 체험형',1,4000000],['디럭스','유튜브 성장형',3,3600000],['프리미엄','브랜딩형',6,3200000]]},
+    {k:'edit',  n:'편집 대행',          plans:[['스탠다드','1달 체험형',1,1800000],['디럭스','유튜브 성장형',3,1620000],['프리미엄','브랜딩형',6,1440000]]},
+    {k:'anon',  n:'무촬영 유튜브 대행', plans:[['스탠다드','1달 체험형',1,3000000],['디럭스','유튜브 성장형',3,2700000],['프리미엄','브랜딩형',12,2400000]]}
+  ];
+  /* 신청폼의 서비스 이름(MP.form.services)과 순서대로 짝 — 이름이 바뀌어도 순서만 맞으면 된다 */
+  Q.forEach(function(s,i){ if(F.services[i]) s.n = F.services[i]; });
+  var pick = {};   /* k → 고른 플랜 번호 (없으면 아직 안 고름) */
+  function won(n){ return n.toLocaleString('ko-KR')+'원'; }
+  function man(n){ return (n/10000).toLocaleString('ko-KR')+'만'; }
+  $('svcO').innerHTML = Q.map(function(s){ return '<label><input type="checkbox" name="svc" value="'+esc(s.n)+'" data-k="'+s.k+'"><span>'+esc(s.n)+'</span></label>'; }).join('');
+  $('qRows').innerHTML = Q.map(function(s){
+    return '<div class="qrow" data-k="'+s.k+'"><p class="qn">'+esc(s.n)+' · 플랜</p><div class="qplans">'+
+      s.plans.map(function(p,i){ return '<button type="button" data-k="'+s.k+'" data-i="'+i+'" aria-pressed="false"><b>'+p[0]+'</b><span>'+p[1]+' · '+p[2]+'개월</span><em>월 '+man(p[3])+'</em></button>'; }).join('')+
+      '</div></div>'; }).join('');
+  function chosen(){ return Q.filter(function(s){ var c = $('svcO').querySelector('[data-k='+s.k+']'); return c && c.checked; }); }
+  function quoteLines(){ return chosen().map(function(s){ var i = pick[s.k]; if(i==null) return {s:s, p:null}; var p = s.plans[i]; return {s:s, p:p, tot:p[2]*p[3]}; }); }
+  function quoteText(){ return quoteLines().map(function(l){ return l.p ? l.s.n+' '+l.p[0]+'('+l.p[2]+'개월) 월 '+won(l.p[3]) : l.s.n+' (플랜 미선택)'; }).join(' + '); }
+  function quote(){
+    document.querySelectorAll('.qrow').forEach(function(r){ var c = $('svcO').querySelector('[data-k='+r.dataset.k+']'); r.classList.toggle('on', c.checked); });
+    document.querySelectorAll('.qplans button').forEach(function(b){ b.setAttribute('aria-pressed', pick[b.dataset.k]===+b.dataset.i); });
+    var ls = quoteLines(), done = ls.filter(function(l){ return l.p; }), el = $('qSum');
+    if(!done.length){ el.className = 'qsum empty'; el.innerHTML = ls.length ? '플랜을 고르면 예상 금액이 표시됩니다.' : '서비스를 고르면 예상 금액이 표시됩니다.'; return; }
+    var mon = 0, tot = 0;
+    var h = done.map(function(l){ mon += l.p[3]; tot += l.tot;
+      return '<div class="ql"><span>'+esc(l.s.n)+' · '+l.p[0]+' ('+l.p[2]+'개월)</span><b>월 '+won(l.p[3])+'</b></div>'; }).join('');
+    var multi = done.length > 1, same = done.every(function(l){ return l.p[2]===done[0].p[2]; });
+    h += '<div class="qt"><span>'+(multi?'월 합계':'월 금액')+'</span><strong>'+won(mon)+'</strong></div>';
+    h += '<div class="ql" style="padding-top:8px"><span>계약 기간 총액'+(multi && !same?' (서비스별 기간 합산)':' ('+done[0].p[2]+'개월)')+'</span><b>'+won(tot)+'</b></div>';
+    h += '<p class="qm">* 서비스 페이지 가격표 기준 예상 금액이며, 최종 금액은 상담 후 확정됩니다.<br>* 1편당 영상 길이는 최종본 기준 10분 내외입니다.</p>';
+    el.className = 'qsum'; el.innerHTML = h;
+  }
+  $('svcO').addEventListener('change', function(e){ var c = e.target; if(c.checked && pick[c.dataset.k]==null) pick[c.dataset.k] = 1; /* 처음엔 '가장 많이 선택'인 디럭스 */
+    if(c.checked) $('svcF').classList.remove('err'); quote(); });
+  $('qRows').addEventListener('click', function(e){ var b = e.target.closest('.qplans button'); if(!b) return; pick[b.dataset.k] = +b.dataset.i; quote(); });
+  /* 서비스 페이지에서 ?svc=allin|edit|anon 으로 오면 그 서비스를 미리 골라 둔다 */
+  var pre = (location.search.match(/[?&]svc=(allin|edit|anon)/)||[])[1];
+  if(pre){ var c0 = $('svcO').querySelector('[data-k='+pre+']'); c0.checked = true; pick[pre] = 1; }
+  quote();
+
+  /* ── 아임웹 입력폼 연동: 02_bridge 가 이 값을 읽어 입력폼 칸에 넣는다 ── */
+  window.MPX_Q = {
+    sched: function(){ return schedText(); },
+    quote: function(){ return quoteLines().filter(function(l){ return l.p; }).length ? quoteText() : ''; },
+    keys:  function(){ return chosen().map(function(s){ return s.k; }); }
+  };
+  function ping(){ try{ document.dispatchEvent(new CustomEvent('mpx:q')); }catch(e){} }
+  $('f').addEventListener('click', function(){ setTimeout(ping, 0); });
+  $('f').addEventListener('change', function(){ setTimeout(ping, 0); });
+  ping();
+  MP.reveal();
+})();
+</script>
