@@ -1,4 +1,4 @@
-<!-- 미디어 플래너스 · inquiry — 신청폼 전체(시안 4단계). 마지막 제출 때 같은 페이지의 아임웹 입력폼(숨김)에 값을 넣고 접수 — 02_bridge 는 이제 빈 부품 (자동 생성 202612030755, 고치려면 c/ 를 고치고 export_imweb.py) -->
+<!-- 미디어 플래너스 · inquiry — 신청폼 전체(시안 4단계). 마지막 제출 때 같은 페이지의 아임웹 입력폼(숨김)에 값을 넣고 접수 — 02_bridge 는 이제 빈 부품 (자동 생성 202612030757, 고치려면 c/ 를 고치고 export_imweb.py) -->
 <style>
 .mpx .chero{position:relative;overflow:hidden;background:#02060f;color:#fff;text-align:center;isolation:isolate}
 .mpx .chero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
@@ -280,7 +280,8 @@
     return ok; }
   pages.forEach(function(pg){ pg.addEventListener('input', function(e){ var f = e.target.closest('.fl.err'); if(f && e.target.matches('[required]') && !bad(e.target)) f.classList.remove('err'); });
     pg.addEventListener('change', function(e){ var f = e.target.closest('.fl.err'); if(f && e.target.type==='radio') f.classList.remove('err'); if(e.target.id==='agree') $('agreeL').classList.remove('err'); }); });
-  function top(){ window.scrollTo({top:$('f').getBoundingClientRect().top+scrollY-100, behavior: RM?'auto':'smooth'}); }
+  function top(){ var y = $('f').getBoundingClientRect().top+scrollY-100; window.scrollTo({top:y, behavior: RM?'auto':'smooth'});
+    setTimeout(function(){ if(Math.abs(scrollY - y) > 40) window.scrollTo(0, y); }, 700); }   /* 부드러운 스크롤이 안 먹는 환경 대비 */
   function val(n){ var e = $('f_'+n); return e ? e.value.trim() : ''; }
   function checked(n){ return [].map.call(document.querySelectorAll('[name='+n+']:checked'), function(x){ return x.value; }).join(', '); }
   /* ── 제출: 아임웹 입력폼(같은 페이지, 숨김)에 칸 제목 글자로 찾아 넣고 아임웹 '접수하기'를 누른다.
