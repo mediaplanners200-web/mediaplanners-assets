@@ -1,4 +1,4 @@
-<!-- 미디어 플래너스 · inquiry — 신청폼 전체(시안 4단계). 마지막 제출 때 같은 페이지의 아임웹 입력폼(숨김)에 값을 넣고 접수 — 02_bridge 는 이제 빈 부품 (자동 생성 202612030753, 고치려면 c/ 를 고치고 export_imweb.py) -->
+<!-- 미디어 플래너스 · inquiry — 신청폼 전체(시안 4단계). 마지막 제출 때 같은 페이지의 아임웹 입력폼(숨김)에 값을 넣고 접수 — 02_bridge 는 이제 빈 부품 (자동 생성 202612030755, 고치려면 c/ 를 고치고 export_imweb.py) -->
 <style>
 .mpx .chero{position:relative;overflow:hidden;background:#02060f;color:#fff;text-align:center;isolation:isolate}
 .mpx .chero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
@@ -262,7 +262,7 @@
   $('p1').innerHTML = field(fl[3],1)+field(fl[4])+field(fl[5])+field(fl[6],1)+field(fl[7])+field(fl[8]);
   $('p2').innerHTML = opts('budget', F.budgets, 'radio', '생각하고 계신 월 예산', 1)+opts('way', F.ways, 'checkbox', '원하시는 상담 방식')+opts('src', F.sources, 'checkbox', '미디어 플래너스를 알게 된 경로');
 
-  var N = 4, p = 0, pages = document.querySelectorAll('.page'), bars = document.querySelectorAll('.steps span'), names = ['상담 일정 · 서비스','기본 정보','사업 · 채널','예산 · 상담 방식'];
+  var N = 4, p = 0, pages = document.querySelectorAll('.mpx .page'), bars = document.querySelectorAll('.mpx .steps span'), names = ['상담 일정 · 서비스','기본 정보','사업 · 채널','예산 · 상담 방식'];
   function show(i){ p = i; pages.forEach(function(x,j){ x.classList.toggle('on', j===i); }); bars.forEach(function(b,j){ b.classList.toggle('on', j<=i); });
     $('sL').innerHTML = '<b>'+(i+1)+' / '+N+'</b> '+names[i]; $('prev').classList.toggle('show', i>0);
     $('next').innerHTML = i===N-1 ? '신청서 제출 <span class="ar">→</span>' : '다음 <span class="ar">→</span>'; }
