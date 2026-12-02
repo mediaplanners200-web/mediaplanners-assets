@@ -1,0 +1,114 @@
+<!-- 미디어 플래너스 · portfolio — 포트폴리오 전체 (자동 생성 202612030241, 고치려면 c/ 를 고치고 export_imweb.py) -->
+<style>
+.mpx .phead{background:#000;overflow:hidden}
+.mpx .phead::before{background:radial-gradient(70% 60% at 50% 45%,rgba(0,0,0,.55),transparent 75%),radial-gradient(90% 60% at 15% 0%,rgba(0,60,170,.28),transparent 65%)}
+.mpx .pbg{position:absolute;inset:-14% -12%;z-index:-2;display:flex;flex-direction:column;gap:14px;transform:rotate(-5deg);pointer-events:none}
+.mpx .pbg .wr{flex:1;min-height:0;overflow:hidden}
+.mpx .pbg .wt{display:flex;gap:14px;height:100%;width:max-content;animation:pbg var(--d,90s) linear infinite}
+.mpx .pbg .wr:nth-child(even) .wt{animation-direction:reverse}
+.mpx .pbg img{height:100%;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;filter:saturate(.9) brightness(.2)}
+@keyframes pbg{to{transform:translateX(-50%)}}
+.mpx .phead:not(.pplay) .pbg .wt{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mpx .pbg .wt{animation:none}}
+@media(max-width:560px){.mpx .pbg, .mpx .pbg .wt{gap:10px}}
+.mpx .phead .wrap{display:flex;flex-direction:column;align-items:center}
+.mpx .phead .lead{margin-left:auto;margin-right:auto}
+.mpx .pstats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--dline);width:100%}
+.mpx .pstats div{padding:26px 10px 0;border-left:1px solid var(--dline)}
+.mpx .pstats div:first-child{border-left:0}
+.mpx .pstats b{font-family:Inter;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;display:block}
+.mpx .pstats span{font-size:13px;color:var(--dsub)}
+@media(max-width:760px){.mpx .pstats{grid-template-columns:1fr 1fr}
+.mpx .pstats div:nth-child(3){border-left:0}
+.mpx .pstats div:nth-child(n+3){padding-top:18px}}
+.mpx .pnav{position:sticky;top:72px;z-index:20;padding:14px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line,#eceff3)}
+.mpx .pnav .seg{display:flex;justify-content:center;width:max-content;max-width:100%;margin:0 auto}
+.mpx .pnav .seg a{height:40px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--sub);display:inline-flex;align-items:center;transition:all .25s;white-space:nowrap}
+.mpx .pnav .seg a:hover{color:var(--ink)}
+.mpx .pnav .seg a.on{background:var(--ink);color:#fff;font-weight:700}
+.mpx .pnav .seg a span{font-family:Inter;font-size:11px;margin-left:6px;opacity:.6}
+@media(max-width:760px){.mpx .pnav{top:60px;padding:10px 0}
+.mpx .pnav .wrap{overflow-x:auto;scrollbar-width:none}
+.mpx .pnav .wrap::-webkit-scrollbar{display:none}
+.mpx .pnav .seg{flex-wrap:nowrap;justify-content:flex-start}
+.mpx .pnav .seg a{height:36px;padding:0 13px;font-size:13px}}
+.mpx .pcat{padding:90px 0 20px;scroll-margin-top:130px}
+.mpx .pcat:last-of-type{padding-bottom:130px}
+.mpx .pcat-h{display:flex;align-items:baseline;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line,#e6e9ef)}
+.mpx .pcat-h h2{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em}
+.mpx .pcat-h span{font-family:Inter;font-size:15px;font-weight:700;color:var(--blue)}
+.mpx .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:34px}
+@media(max-width:1100px) and (min-width:761px){.mpx .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mpx .pgrid .vc .th{border-radius:16px;box-shadow:0 16px 40px rgba(0,30,90,.10)}
+.mpx .pgrid .vc .pl{width:56px;height:56px;font-size:16px;right:18px;bottom:18px}
+.mpx .pgrid .vc .ch{font-size:13px;margin-top:16px}
+.mpx .pgrid .vc .t{font-size:clamp(16px,1.5vw,19px);font-weight:700;margin-top:6px;line-height:1.45}
+.mpx .own2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.mpx .own2 div{padding:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--dline)}
+.mpx .own2 small{font-size:13px;color:var(--dsub)}
+.mpx .own2 b{display:block;font-family:Inter;font-size:30px;letter-spacing:-.03em;margin-top:10px}
+.mpx .own2 span{font-size:13px;color:var(--dsub)}
+.mpx .own2 em{font-style:normal;color:var(--sky)}
+@media(max-width:900px){.mpx .own2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mpx .cimgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.mpx .cimgs img{width:100%;border-radius:12px;background:#fff;cursor:zoom-in}
+@media(max-width:900px){.mpx .cimgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mpx .pcat{padding:64px 0 10px;scroll-margin-top:110px}
+.mpx .pgrid{grid-template-columns:minmax(0,1fr);gap:32px}
+.mpx .pgrid .vc .th{border-radius:12px}}
+</style>
+<div class="mpx" data-mpx-page="portfolio">
+<section class="photo phead" id="phead">
+  <div class="pbg" id="pbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kicker"><i></i>Portfolio</span>
+    <h1 class="h1" style="margin-top:20px">저희의 자랑은 하지 않겠습니다.<br>그냥 <em>포트폴리오</em>를 보세요.</h1>
+    <p class="lead">아무리 설명드려봤자 직접 눈으로 보는 것이 낫습니다. 포트폴리오는 늘 새롭게 업데이트됩니다.</p>
+    <div class="pstats">
+      <div><b data-count="76" data-suf="개">76개</b><span>함께한 채널</span></div>
+      <div><b data-count="1000" data-suf="+건">1,000+건</b><span>진행한 작업</span></div>
+      <div><b data-count="45" data-suf="곳">45곳</b><span>함께한 업체</span></div>
+      <div><b data-count="3000" data-suf="만+">3,000만+</b><span>누적 조회수</span></div>
+    </div>
+  </div>
+</section>
+<div id="pcats"></div>
+<section class="sec dark">
+  <div class="wrap">
+    <h3 style="font-size:22px;letter-spacing:-.03em">본인들의 유튜브를 직접 성공시켰습니다.</h3>
+    <div class="own2" id="own2"></div>
+    <h3 style="font-size:22px;letter-spacing:-.03em;margin-top:80px">댓글로 쏟아지는 문의를 직접 확인하세요.</h3>
+    <div class="cimgs" id="cimgs"></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  var V = MP.videos, $ = function(id){ return document.getElementById(id); };
+  var CATS = MP.cats.filter(function(c){ return c.k !== 'all'; });
+
+  /* 머리 배경: 썸네일 줄이 번갈아 흐른다 (화면에 보일 때만) */
+  var bg = $('pbg'), ids = MP.shuffle(V.map(function(v){ return v.id; }), 17), per = Math.ceil(ids.length / 4);
+  for(var r = 0; r < 4; r++){
+    var row = ids.slice(r*per, r*per+per).concat(ids.slice(0, Math.max(0, 10-per)));
+    var imgs = row.map(function(id){ return '<img alt="" loading="lazy" src="'+MP.thumb(id,'mqdefault')+'">'; }).join('');
+    bg.insertAdjacentHTML('beforeend', '<div class="wr"><div class="wt" style="--d:'+(80+r*14)+'s">'+imgs+imgs+'</div></div>');
+  }
+  var ph = $('phead');
+  new IntersectionObserver(function(es){ ph.classList.toggle('pplay', es[0].isIntersecting); }).observe(ph);
+
+  /* 원래 사이트 순서 그대로 큰 썸네일 한 번에 */
+  var OV = MP.pfList();   /* 원래 사이트 화면 순서 (왼쪽 위부터 3개씩) */
+  $('pcats').innerHTML = '<section class="pcat" id="pall"><div class="wrap"><div class="pcat-h"><h2>롱폼 영상</h2><span>'+OV.length+'</span></div>'+
+      '<div class="pgrid">'+OV.map(function(v){ return MP.vcard(v, 'maxresdefault'); }).join('')+'</div></div></section>';
+  /* maxresdefault 가 없는 영상은 회색 120px 자리 그림이 온다 → hqdefault 로 */
+  $('pcats').querySelectorAll('img').forEach(function(im){
+    function fb(){ if(im.dataset.fb) return; im.dataset.fb = 1; im.src = im.src.replace('maxresdefault','hqdefault'); }
+    im.addEventListener('error', fb); im.addEventListener('load', function(){ if(im.naturalWidth <= 120) fb(); });
+  });
+  /* 자체 채널 · 댓글 (원래 코드 그대로) */
+  $('own2').innerHTML = MP.ownCh.map(function(c){ return '<div class="rv"><small>'+c[0]+'</small><b>'+c[2]+'</b><span>구독자 <em>'+c[1]+'</em>에서 시작</span></div>'; }).join('');
+  $('cimgs').innerHTML = MP.comments.slice(0,10).map(function(s){ return '<img loading="lazy" alt="" src="'+s+'" data-zoom="'+s+'" data-cap="실제 영상 댓글로 들어온 문의">'; }).join('');
+  MP.reveal();
+})();
+</script>
