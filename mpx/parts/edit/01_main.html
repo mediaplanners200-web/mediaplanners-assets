@@ -1,4 +1,4 @@
-<!-- 미디어 플래너스 · edit — 편집 대행 (/Service2) (자동 생성 202612030852, 고치려면 c/ 를 고치고 export_imweb.py) -->
+<!-- 미디어 플래너스 · edit — 편집 대행 (/Service2) (자동 생성 202612030933, 고치려면 c/ 를 고치고 export_imweb.py) -->
 <style>
 :is(.mpx,#mpx-boost) .shead{padding:170px 0 0}
 :is(.mpx,#mpx-boost) .shead .tabs{display:flex;justify-content:center}
@@ -1592,7 +1592,7 @@ var SVCB_DATA = {
   }
   function watch(id, cls, cb){ var el = $(id); if(!el) return;
     new IntersectionObserver(function(es){ var v = es[0].isIntersecting; el.classList.toggle(cls, v); if(cb) cb(v); }, {rootMargin:'80px 0px'}).observe(el); }
-  document.addEventListener('DOMContentLoaded', function(){
+  (function(f){ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })(function(){
     wall(); addEventListener('resize', function(){ clearTimeout(wall.t); wall.t = setTimeout(wall, 200); });
     watch('hero', 'mgplay', function(v){ heroOn = v; });
     watch('wyg', 'mgplay');
