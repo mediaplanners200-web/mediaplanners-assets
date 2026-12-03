@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030924
+/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030933
    아임웹 코드 위젯에는 이 한 줄만 넣습니다 (data-part 만 위젯마다 다름):
      <div class="mpx-part" data-part="home/01_main"></div><script src="https://mediaplanners200-web.github.io/mediaplanners-assets/mpx/loader.js" defer></script>
    - 이 파일 주소를 기준으로 mpx/common.css · mpx/common.js · mpx/parts/ · media/ 를 불러옵니다.
@@ -7,7 +7,7 @@
 (function(){
   if(window.__mpxLoader) return;
   window.__mpxLoader = true;
-  var VER = '202612030924';
+  var VER = '202612030933';
   function warn(m, e){ try{ console.warn('[mpx-loader] ' + m, e || ''); }catch(_){} }
 
   var me = document.currentScript;
@@ -92,14 +92,27 @@
       document.head.appendChild(s);
     });
   }
+  /* 12-03 대표님 "서비스 페이지 들어가면 푸터만 보였다가 뜬다": 아임웹은 위젯 script 를 페이지 맨 끝으로 옮겨 늦게 돈다.
+     예전엔 common.js → 파트1 → 파트2 를 차례로 받았다 → 파트 html · common.js · common.css 를 한꺼번에 받기 시작하고, 붙이는 것만 순서대로. */
+  var HTML = {};
+  function partName(el){ return (el.getAttribute('data-part') || '').replace(/^\/+|\.html$/g, ''); }
+  function getHtml(name){
+    if(!HTML[name]) HTML[name] = fetch(MPXD + 'parts/' + name + '.html?v=' + VER).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+    return HTML[name];
+  }
+  function cssReady(){
+    var l = document.getElementById('mpx-common-css');
+    if(!l || l.sheet) return Promise.resolve();
+    return new Promise(function(res){ l.addEventListener('load', res); l.addEventListener('error', res); setTimeout(res, 4000); });
+  }
   function mount(el){
     if(el.__mpxDone) return Promise.resolve(); el.__mpxDone = true;
     var name = (el.getAttribute('data-part') || '').replace(/^\/+|\.html$/g, '');
     if(!/^[\w-]+\/[\w-]+$/.test(name)){ warn('data-part 형식 오류: ' + name); return Promise.resolve(); }
-    return fetch(MPXD + 'parts/' + name + '.html?v=' + VER).then(function(r){
-      if(!r.ok) throw new Error(r.status);
-      return r.text();
-    }).then(function(html){
+    return getHtml(name).then(function(html){
       el.innerHTML = html.split('__MPX_' + 'ROOT__').join(ROOT).replace(/^\s*<!--[\s\S]*?-->\s*/, '');
       var list = [].slice.call(el.querySelectorAll('script'));
       return list.reduce(function(p, sc){ return p.then(function(){ return runScript(sc); }); }, Promise.resolve());
@@ -112,7 +125,8 @@
     return parts.reduce(function(p, el){ return p.then(function(){ return mount(el); }); }, Promise.resolve());
   }
   function start(){
-    var ready = window.MP && window.MP.buildCta ? Promise.resolve() : loadScript(MPXD + 'common.js?v=' + VER);
+    [].forEach.call(document.querySelectorAll('.mpx-part[data-part]'), function(el){ var n = partName(el); if(/^[\w-]+\/[\w-]+$/.test(n)) getHtml(n).catch(function(){}); });
+    var ready = Promise.all([window.MP && window.MP.buildCta ? Promise.resolve() : loadScript(MPXD + 'common.js?v=' + VER), cssReady()]);
     ready.then(mountAll).then(function(){
       if('MutationObserver' in window){
         var t = null;

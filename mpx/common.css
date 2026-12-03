@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030924, 원본 c/style.css
+/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030933, 원본 c/style.css
    모든 규칙은 .mpx 안에서만 적용됩니다(아임웹 헤더 · 푸터 · 다른 위젯에 영향 없음). 글꼴: Inter + Pretendard (loader.js 가 불러옴) */
 /* 12-03 2차: 아임웹 바깥 상자가 글자 15px · 줄 간격 24px(고정값)을 물려줘서 시안(브라우저 기본 16px · normal)과 글줄 높이가 달랐다 → 뿌리에서 되돌림 */
 .mpx{display:block;position:relative;width:100%;box-sizing:border-box;text-align:start;font-size:16px;line-height:normal;letter-spacing:normal;word-spacing:normal;text-indent:0;font-style:normal;text-transform:none;white-space:normal}
