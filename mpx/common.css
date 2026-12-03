@@ -1,8 +1,14 @@
-/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030852, 원본 c/style.css
+/* 미디어 플래너스 · 아임웹용 공용 CSS (mpx/common.css) — 자동 생성 202612030924, 원본 c/style.css
    모든 규칙은 .mpx 안에서만 적용됩니다(아임웹 헤더 · 푸터 · 다른 위젯에 영향 없음). 글꼴: Inter + Pretendard (loader.js 가 불러옴) */
-.mpx{display:block;position:relative;width:100%;box-sizing:border-box;text-align:left}
+/* 12-03 2차: 아임웹 바깥 상자가 글자 15px · 줄 간격 24px(고정값)을 물려줘서 시안(브라우저 기본 16px · normal)과 글줄 높이가 달랐다 → 뿌리에서 되돌림 */
+.mpx{display:block;position:relative;width:100%;box-sizing:border-box;text-align:start;font-size:16px;line-height:normal;letter-spacing:normal;word-spacing:normal;text-indent:0;font-style:normal;text-transform:none;white-space:normal}
 /* 아임웹 기본 스타일(h1 · p · a · button 등 태그 규칙)이 위젯 안으로 새어 들어오지 않게 브라우저 기본값으로 되돌림 (SVG 제외) */
-.mpx :where(*:not(svg):not(svg *)){all:revert}
+/* 12-03 2차: 세기를 :is(.mpx,#mpx-boost)(ID 급)로 올리고 ::before/::after 도 되돌림. 아임웹 부트스트랩 .row:before/.wrap:after
+   (clearfix, content:" ")가 0-1-1 이라 예전 되돌림(0-1-0)을 이기고 그리드 칸으로 끼어들어 메인 성과 카드 막대가 한 칸씩 밀렸다.
+   시안 규칙은 전부 :is(.mpx,#mpx-boost) X 라 이 되돌림과 같거나 세고, 뒤에 나오므로 시안이 이긴다. */
+:is(.mpx,#mpx-boost) :where(*:not(svg):not(svg *)),:is(.mpx,#mpx-boost) :where(*:not(svg):not(svg *))::before,:is(.mpx,#mpx-boost) :where(*:not(svg):not(svg *))::after{all:revert}
+/* 부트스트랩 .show{display:block!important} 가 신청폼 [이전] 버튼(.btn.show)을 block 으로 만듦 */
+:is(.mpx,#mpx-boost) .btn.show{display:inline-flex!important}
 /* 2026-12-03: 아임웹 .doz_sys label 규칙(검정 글자 · width:100% · margin-bottom:5px)이 위 되돌림보다 세서
    신청폼 관심 서비스 알약 글자가 검정 바탕에 검정으로 안 보였고 세로로 늘어섰다 → label 만 !important 로 막음 */
 .mpx label{color:inherit!important;width:auto!important;max-width:none!important;margin-bottom:0!important;font-size:inherit!important}
