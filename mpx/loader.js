@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612030933
+/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612092236
    아임웹 코드 위젯에는 이 한 줄만 넣습니다 (data-part 만 위젯마다 다름):
      <div class="mpx-part" data-part="home/01_main"></div><script src="https://mediaplanners200-web.github.io/mediaplanners-assets/mpx/loader.js" defer></script>
    - 이 파일 주소를 기준으로 mpx/common.css · mpx/common.js · mpx/parts/ · media/ 를 불러옵니다.
@@ -7,7 +7,7 @@
 (function(){
   if(window.__mpxLoader) return;
   window.__mpxLoader = true;
-  var VER = '202612030933';
+  var VER = '202612092236';
   function warn(m, e){ try{ console.warn('[mpx-loader] ' + m, e || ''); }catch(_){} }
 
   var me = document.currentScript;
@@ -96,12 +96,25 @@
      예전엔 common.js → 파트1 → 파트2 를 차례로 받았다 → 파트 html · common.js · common.css 를 한꺼번에 받기 시작하고, 붙이는 것만 순서대로. */
   var HTML = {};
   function partName(el){ return (el.getAttribute('data-part') || '').replace(/^\/+|\.html$/g, ''); }
-  function getHtml(name){
-    if(!HTML[name]) HTML[name] = fetch(MPXD + 'parts/' + name + '.html?v=' + VER).then(function(r){
+  /* 12-09 대표님 "편집 · 무촬영 · 신청폼 · 포트폴리오가 검은 화면으로 뜬다": 받기가 한 번 실패하면 다시 안 받아서
+     위젯의 검은 자리(첫 화면 자리 잡기)가 그대로 남았다 → 세 번까지 다시 받고, 끝내 못 받으면 검은 자리 대신 안내 + 새로고침. */
+  function fetchText(url, n){
+    return fetch(url, n ? {cache:'reload'} : undefined).then(function(r){
       if(!r.ok) throw new Error(r.status);
       return r.text();
+    }).catch(function(e){
+      if(n >= 3) throw e;
+      return new Promise(function(res){ setTimeout(res, 700 * (n + 1)); }).then(function(){ return fetchText(url, n + 1); });
     });
+  }
+  function getHtml(name){
+    if(!HTML[name]) HTML[name] = fetchText(MPXD + 'parts/' + name + '.html?v=' + VER, 0);
+    HTML[name].catch(function(){ delete HTML[name]; });
     return HTML[name];
+  }
+  function failBox(el){
+    el.innerHTML = '<div style="padding:140px 20px;text-align:center;font:16px/1.6 sans-serif;color:#333;background:#fff">'
+      + '화면을 불러오지 못했습니다.<br><a href="javascript:location.reload()" style="display:inline-block;margin-top:14px;padding:10px 22px;border-radius:999px;background:#0063FC;color:#fff;text-decoration:none">새로고침</a></div>';
   }
   function cssReady(){
     var l = document.getElementById('mpx-common-css');
@@ -118,7 +131,7 @@
       return list.reduce(function(p, sc){ return p.then(function(){ return runScript(sc); }); }, Promise.resolve());
     }).then(function(){
       if(window.MPX.fixLinks) window.MPX.fixLinks(el);
-    }).catch(function(e){ warn('파트 불러오기 실패: ' + name, e); });
+    }).catch(function(e){ warn('파트 불러오기 실패: ' + name, e); if(!el.innerHTML.replace(/\s/g, '')) failBox(el); });
   }
   function mountAll(){
     var parts = [].slice.call(document.querySelectorAll('.mpx-part[data-part]'));
