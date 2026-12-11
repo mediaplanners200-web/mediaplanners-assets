@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 아임웹용 공용 JS (mpx/common.js) — 자동 생성 202612030753
+/* 미디어 플래너스 · 아임웹용 공용 JS (mpx/common.js) — 자동 생성 202612120734
    = assets/data.js (영상 · 사례 · 신청폼 자료) + c/app.js (CTA · 모달 · 등장 효과 · 공용 조각; 시안 헤더 · 푸터 · 배지 · 글 고치기는 뺌)
    loader.js 가 한 번만 불러옵니다. */
 /* 미디어 플래너스 시안 데이터 — 기존 홈페이지(포트폴리오 · 메인 · 서비스 페이지)에서 가져온 값 */
@@ -222,6 +222,90 @@ MP.clients = ['c01','c02','c03','c04','c05','c06','c07','c08','c09','c11','c12',
     return h; };
   MP.toast = function(msg){ var t = FX.querySelector('.toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(MP._tt); MP._tt = setTimeout(function(){ t.classList.remove('on'); }, 3800); };
   MP.shuffle = function(a, seed){ a = a.slice(); var s = seed||7; for(var i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; var j=Math.floor(s/233280*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
+
+  /* ── 무료 분석 PDF 섹션 (2026-12-12 대표님) — 페이지의 <div data-fr></div> 자리에 그린다 ──
+     숫자는 mediaplanus-outreach/config/radar_stats.yaml 합계(업종이 늘면 여기만 고칠 것). 쪽 수는 실제 PDF 쪽 수.
+     분석 PDF 의 실제 쪽은 공개하지 않는다(대표님: 궁금하게) — 목차 + PDF 모양의 쪽, 본문은 흐린 그림(fr/toc1–6). */
+  MP.FR = {ch:2956, vid:156548, pages:22};
+  var FR_TOC = [  /* [장, 설명, 쪽 머리, 쪽 제목, 흐린 본문, 짚는 칸 x y w h %, 꼬리표] */
+    ['업종 지도','우리 업종 채널이 지금 어떤 모습인지, 가장 큰 채널 10곳과 구독자는 작아도 지금 뜨는 채널','LANDSCAPE','우리 업종 유튜브,<br><em>지금 어떤 모습</em>인가','fr/toc1.jpg',[51,6,47,88],'구독자 규모별 채널'],
+    ['주제','같은 채널도 무엇을 이야기하느냐에 따라 조회수가 달라집니다. 반응 좋은 주제를 숫자로','TOPICS','<em>무엇을</em> 이야기해야<br>조회수가 나오나','fr/toc2.jpg',[3,24,94,16],'평소의 3배 넘긴 주제'],
+    ['제목','반응이 좋았던 제목의 모양, 제목 길이와 자주 쓰인 장치','TITLES','반응이 좋았던<br><em>제목의 모양</em>','fr/toc3.jpg',[3,20,94,14],'제목 모양별 반응'],
+    ['썸네일','잘되는 썸네일이 어떤 모양으로 몰려 있는지, 사람이 직접 보고 분류','THUMBNAILS','썸네일이 <em>한 모양</em>으로<br>몰려 있습니다','fr/toc4.jpg',[3,26,47,40],'썸네일 유형 비율'],
+    ['연출 형식','잘된 영상이 어떤 형식으로 찍고 보여 줬는지, 유형별 실제 예시','DIRECTING','잘된 영상은<br><em>어떻게 연출</em>했나','fr/toc5.jpg',[6,20,43,44],'연출 유형별 예시'],
+    ['당장 발행할 콘텐츠','반응이 검증된 주제와 실제 영상으로, 이번 주 바로 올릴 수 있는 콘텐츠','CONTENT','이번 주 <em>바로 올릴</em><br>콘텐츠','fr/toc6.jpg',[3,4,94,52],'검증된 주제 · 실제 영상']
+  ];
+  MP.buildFr = function(root){
+    var F = MP.FR, fmt = function(n){ return n.toLocaleString('ko-KR'); };
+    (root||document).querySelectorAll('[data-fr]').forEach(function(ph){
+      var s = document.createElement('section'); s.className = 'frs';
+      s.innerHTML = '<div class="wrap fr-g"><div>'+
+        '<span class="kicker"><i></i>FREE REPORT</span>'+
+        '<h2 class="h2">문의만 남기셔도<br><em>무료 분석 PDF</em>를 보내드립니다.</h2>'+
+        '<p class="lead">미디어 플래너스 자체 유튜브 데이터로<br class="pc"> <b>'+fmt(F.ch)+'개 채널, '+fmt(F.vid)+'개 영상</b>을 확인해<br class="pc"> 동종 업계 채널과 지금의 유튜브 트렌드를 모두 담았습니다.<br>'+F.pages+'페이지 분량의 심층 분석이라<br class="pc"> 자료만 보셔도 직접 유튜브를 운영하실 수 있습니다.</p>'+
+        '<div class="fr-num"><div><b data-k="ch">0</b><small>분석한 채널</small></div><div><b data-k="vid">0</b><small>분석한 영상</small></div><div><b data-k="pages">0</b><small>페이지 분량</small></div></div>'+
+        '<a class="fr-btn" href="contact.html">무료 분석 PDF 받기 <span>→</span></a></div>'+
+        '<div class="fr-stage"><div class="fr-win"><div class="fr-bar"><i></i><i></i><i></i><span>미디어 플래너스 유튜브 레이더</span></div><div class="fr-scr"><span class="fr-live">LIVE DATA</span><img alt="" loading="lazy" src="'+M+'fr/radar_law.jpg"></div></div>'+
+        '<div class="fr-toc"><div class="fr-th"><span class="fr-pdf"></span><div><b>우리 업종 유튜브 분석 리포트</b><small>업종별 맞춤 · '+F.pages+'페이지</small></div><span class="fr-lock"><svg width="11" height="12" viewBox="0 0 11 12"><rect x="1" y="5" width="9" height="7" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2.5 2.5 0 015 0V5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>문의 후 받아 보세요</span></div>'+
+        '<div class="fr-tb"><ol class="fr-ol">'+FR_TOC.map(function(t,i){ return '<li><span class="fr-n">0'+(i+1)+'</span><b>'+t[0]+'</b><p>'+t[1]+'</p></li>'; }).join('')+'</ol>'+
+        '<div class="fr-viz">'+FR_TOC.map(function(t){ var h = t[5]; return '<div class="fr-pg"><div class="fr-mh">Media Planners<span>우리 업종 유튜브 분석 리포트</span></div><div class="fr-kk">'+t[2]+'</div><div class="fr-pt">'+t[3]+'</div><div class="fr-bd"><img alt="" loading="lazy" src="'+M+t[4]+'"><i class="fr-hl" style="left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%"></i><span class="fr-tag">'+t[6]+'</span></div><div class="fr-ftl"></div></div>'; }).join('')+'</div></div></div></div></div>';
+      ph.parentNode.replaceChild(s, ph);
+      var lis = s.querySelectorAll('.fr-ol li'), pgs = s.querySelectorAll('.fr-pg'), k = 0, prev = -1, timer = null, counted = false;
+      function go(){
+        [].forEach.call(lis, function(l,i){ l.classList.remove('on'); if(i===k){ void l.offsetWidth; l.classList.add('on'); } });
+        if(prev >= 0){ var o = pgs[prev]; o.classList.remove('on'); o.classList.add('gone'); setTimeout(function(){ o.classList.remove('gone'); }, 600); }
+        var n = pgs[k]; n.classList.remove('gone'); void n.offsetWidth; n.classList.add('on'); prev = k; k = (k+1) % FR_TOC.length;
+      }
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(e.isIntersecting){
+          if(!timer){ go(); timer = setInterval(go, 3300); }
+          if(!counted){ counted = true; s.querySelectorAll('[data-k]').forEach(function(b){ var to = F[b.dataset.k], t0 = performance.now();
+            (function f(t){ var p = Math.min(1,(t-t0)/2000); p = 1-Math.pow(1-p,3); b.textContent = fmt(Math.round(to*p)); if(p<1) requestAnimationFrame(f); })(t0); }); }
+        } else if(timer){ clearInterval(timer); timer = null; }
+      }); }, {threshold:.25}).observe(s);
+    });
+  };
+
+  /* ── 하단 고정 띠 (2026-12-12 대표님) — 지금 보는 사람(임의 숫자) · 올인원 쿼터 ──
+     보는 사람: [시작 시, 끝 시, 최소, 최대] 범위 안에서 4~9초마다 ±1 (35% 그대로, 가운데로 기움), 시간대가 바뀌면 한 칸씩 걸어 들어감.
+     쿼터: 그 달 1~7일 1팀 · 8~14일 3팀 · 15~21일 4팀 · 22일~말일 4팀 마감, 매달 1일 다시. */
+  var MPB = {
+    WD:[[0,6,0,1],[6,9,1,3],[9,12,5,9],[12,14,3,6],[14,18,6,10],[18,21,3,5],[21,24,1,3]],   /* 평일(월~금) */
+    WE:[[0,7,0,1],[7,10,1,2],[10,18,2,5],[18,22,2,4],[22,24,1,2]],                          /* 주말(토 · 일) */
+    QUOTA:[1,3,4,4], TOTAL:5,
+    range:function(d){ var we = d.getDay()===0 || d.getDay()===6, h = d.getHours(); var r = (we?this.WE:this.WD).filter(function(x){ return h>=x[0] && h<x[1]; })[0]; return [r[2], r[3]]; },
+    next:function(v,d){ var r = this.range(d), lo = r[0], hi = r[1];
+      if(v < lo) return v+1; if(v > hi) return v-1;
+      if(Math.random() < .35) return v;
+      var mid = (lo+hi)/2, up = Math.random() < (v<mid ? .65 : v>mid ? .35 : .5);
+      return Math.max(lo, Math.min(hi, v + (up?1:-1))); },
+    start:function(d){ var r = this.range(d); return r[0] + Math.floor(Math.random()*(r[1]-r[0]+1)); },
+    quota:function(d){ var c = this.QUOTA[Math.min(4, Math.ceil(d.getDate()/7))-1]; return {y:d.getFullYear(), m:d.getMonth()+1, closed:c, left:this.TOTAL-c}; }
+  };
+  MP.MPB = MPB;
+  MP.buildBand = function(){
+    if(document.querySelector('.mpb')) return;
+    var d = new Date(), q = MPB.quota(d), v = MPB.start(d);
+    var w = document.createElement('div'); w.className = 'mpx mpx-fixed mpb-wrap';
+    w.innerHTML = '<div class="mpb"><span class="mpb-live"><span class="mpb-dot"></span><span class="mpb-vn"><span class="mpb-w">지금&nbsp;</span><span class="mpb-roll"><b>'+v+'</b></span>명<span class="mpb-w">이 보고 있어요</span><span class="mpb-s">&nbsp;보는 중</span></span></span>'+
+      '<span class="mpb-sep"></span><span class="mpb-pill mpb-w">'+q.y+'년 '+q.m+'월 쿼터</span>'+
+      '<span class="mpb-t mpb-w">유튜브 올인원 진행 가능<b>'+q.left+'팀</b> ('+q.closed+'/'+MPB.TOTAL+' 마감)</span>'+
+      '<span class="mpb-t mpb-s">'+q.m+'월 올인원 남은 <b>'+q.left+'</b>팀</span>'+
+      '<a class="mpb-go" href="contact.html">신청폼 작성<span class="mpb-w"> →</span></a></div>';
+    document.body.appendChild(w);
+    var pad = function(){ document.body.style.paddingBottom = (innerWidth <= 900 ? 56 : 60) + 'px'; }; pad(); window.addEventListener('resize', pad);
+    var el = w.querySelector('.mpb-roll'), cur = v;
+    (function tick(){ setTimeout(function(){
+      var n = MPB.next(cur, new Date());
+      if(n !== cur){ var up = n > cur, o = el.firstChild, b = document.createElement('b'); b.textContent = n;
+        b.style.transform = 'translateY('+(up?'100%':'-100%')+')'; el.appendChild(b); o.classList.add('out');
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.style.transform = 'translateY('+(up?'-100%':'100%')+')'; b.style.transform = 'translateY(0)'; }); });
+        setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 520); cur = n; }
+      tick(); }, 4000 + Math.random()*5000); })();
+    return w;
+  };
+  (function(){ var boot = function(){ MP.buildFr(document); MP.buildBand(); };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); })();
 
   // 각 페이지 스크립트가 내용을 그린 뒤 MP.reveal() 을 부른다
 })();
