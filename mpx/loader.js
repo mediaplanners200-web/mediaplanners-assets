@@ -1,4 +1,4 @@
-/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612092240
+/* 미디어 플래너스 · 코드 위젯 로더 (mpx/loader.js) — 자동 생성 202612120734
    아임웹 코드 위젯에는 이 한 줄만 넣습니다 (data-part 만 위젯마다 다름):
      <div class="mpx-part" data-part="home/01_main"></div><script src="https://mediaplanners200-web.github.io/mediaplanners-assets/mpx/loader.js" defer></script>
    - 이 파일 주소를 기준으로 mpx/common.css · mpx/common.js · mpx/parts/ · media/ 를 불러옵니다.
@@ -7,7 +7,7 @@
 (function(){
   if(window.__mpxLoader) return;
   window.__mpxLoader = true;
-  var VER = '202612092240';
+  var VER = '202612120734';
   function warn(m, e){ try{ console.warn('[mpx-loader] ' + m, e || ''); }catch(_){} }
 
   var me = document.currentScript;
@@ -133,6 +133,7 @@
       /* 12-09: 빈 부품(inquiry/02_bridge 등 주석뿐)은 위젯의 검은 자리 잡기(:empty:first-child · 100vh)가 그대로 남아
          신청폼 페이지 중간에 검은 화면이 생겼다 → 붙인 뒤에도 비어 있으면 숨긴다. */
       if(!el.innerHTML.replace(/\s/g, '')){ el.style.setProperty('display', 'none', 'important'); return; }
+      if(window.MP && window.MP.buildFr) window.MP.buildFr(el);   /* 12-12: 무료 분석 PDF 섹션 자리([data-fr]) 채우기 */
       if(window.MPX.fixLinks) window.MPX.fixLinks(el);
     }).catch(function(e){ warn('파트 불러오기 실패: ' + name, e); if(!el.innerHTML.replace(/\s/g, '')) failBox(el); });
   }
